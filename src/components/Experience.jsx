@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { experience } from "@/src/data/portfolio";
 import FadeUp from "./FadeUp";
 
@@ -9,10 +9,10 @@ export default function Experience() {
     <section id="experience" className="py-24 px-4">
       <div className="mx-auto max-w-4xl">
         <FadeUp>
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            Experience
-          </h2>
-          <p className="mt-2 text-3xl font-bold">Where I&apos;ve worked</p>
+          <span className="block font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+            Training &amp; Courses
+          </span>
+          <h2 className="mt-2 text-3xl font-bold">Courses I&apos;ve completed</h2>
         </FadeUp>
 
         {/* Vertical timeline */}
@@ -22,11 +22,13 @@ export default function Experience() {
               <div className="relative mb-10 last:mb-0">
                 {/* Timeline dot */}
                 <div className="absolute -left-[41px] top-1 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-card">
-                  <Briefcase size={12} className="text-accent" />
+                  <BookOpen size={12} className="text-accent" />
                 </div>
 
-                <span className="font-mono text-xs text-muted">{exp.period}</span>
-                <h3 className="mt-1 text-lg font-semibold">{exp.role}</h3>
+                {exp.period && (
+                  <span className="mb-1 block font-mono text-xs text-muted">{exp.period}</span>
+                )}
+                <h3 className="text-lg font-semibold">{exp.role}</h3>
                 <p className="text-sm text-accent">{exp.company}</p>
 
                 <ul className="mt-3 space-y-1.5">

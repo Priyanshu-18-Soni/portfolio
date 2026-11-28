@@ -16,12 +16,24 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 import { personal, projects } from "@/src/data/portfolio";
 
 export default function CommandPalette({ open, onClose, theme, toggleTheme }) {
-  // Lock body scroll when open
+  // Lock body scroll and close on Escape when open
   useEffect(() => {
-    if (open) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
+    if (!open) return;
+
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, onClose]);
 
   const scrollTo = (id) => {
     onClose();
@@ -66,7 +78,11 @@ export default function CommandPalette({ open, onClose, theme, toggleTheme }) {
                   className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted outline-none"
                   autoFocus
                 />
-                <button onClick={onClose} className="text-muted hover:text-foreground transition-colors">
+                <button
+                  onClick={onClose}
+                  aria-label="Close command palette"
+                  className="text-muted hover:text-foreground transition-colors"
+                >
                   <X size={16} />
                 </button>
               </div>
@@ -84,8 +100,9 @@ export default function CommandPalette({ open, onClose, theme, toggleTheme }) {
                     { label: "Go to Hero", id: "hero", icon: ArrowDown },
                     { label: "Go to Projects", id: "projects", icon: ArrowDown },
                     { label: "Go to About", id: "about", icon: ArrowDown },
-                    { label: "Go to Experience", id: "experience", icon: ArrowDown },
+                    { label: "Go to Training & Courses", id: "experience", icon: ArrowDown },
                     { label: "Go to Tech Stack", id: "tech", icon: ArrowDown },
+                    { label: "Go to Leadership", id: "leadership", icon: ArrowDown },
                     { label: "Go to Contact", id: "contact", icon: ArrowDown },
                   ].map(({ label, id, icon: Icon }) => (
                     <Command.Item

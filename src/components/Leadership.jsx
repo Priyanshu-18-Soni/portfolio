@@ -6,13 +6,13 @@ import FadeUp from "./FadeUp";
 
 export default function Leadership() {
   return (
-    <section className="py-24 px-4">
+    <section id="leadership" className="py-24 px-4">
       <div className="mx-auto max-w-4xl">
         <FadeUp>
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <span className="block font-mono text-xs font-semibold uppercase tracking-widest text-accent">
             Leadership
-          </h2>
-          <p className="mt-2 text-3xl font-bold">Beyond code</p>
+          </span>
+          <h2 className="mt-2 text-3xl font-bold">Beyond code</h2>
         </FadeUp>
 
         <FadeUp delay={0.1}>

@@ -10,10 +10,10 @@ export default function TechStack() {
     <section id="tech" className="py-24 px-4">
       <div className="mx-auto max-w-4xl">
         <FadeUp>
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <span className="block font-mono text-xs font-semibold uppercase tracking-widest text-accent">
             Tech Stack
-          </h2>
-          <p className="mt-2 text-3xl font-bold">Tools & technologies</p>
+          </span>
+          <h2 className="mt-2 text-3xl font-bold">Tools &amp; technologies</h2>
         </FadeUp>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">

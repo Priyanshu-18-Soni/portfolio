@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import { personal } from "@/src/data/portfolio";
 
+const subscribeNoop = () => () => {};
+const getClientYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
 export default function Footer() {
-  const [year, setYear] = useState(2026);
-  useEffect(() => { setYear(new Date().getFullYear()); }, []);
+  const year = useSyncExternalStore(subscribeNoop, getClientYear, getServerYear);
 
   return (
     <footer className="border-t border-border py-8 px-4">

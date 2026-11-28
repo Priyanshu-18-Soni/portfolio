@@ -32,6 +32,8 @@ export const metadata = {
   },
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');var next=(t==='light'||t==='dark')?t:'dark';document.documentElement.setAttribute('data-theme',next);}catch(e){}})();`;
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -40,6 +42,9 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

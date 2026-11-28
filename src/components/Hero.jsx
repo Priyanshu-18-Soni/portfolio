@@ -21,8 +21,10 @@ function TypingEffect({ strings, typingSpeed = 100, deletingSpeed = 60, pauseMs 
     if (!deleting && text === current) {
       timeout = setTimeout(() => setDeleting(true), pauseMs);
     } else if (deleting && text === "") {
-      setDeleting(false);
-      setIndex((prev) => (prev + 1) % strings.length);
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setIndex((prev) => (prev + 1) % strings.length);
+      }, 200);
     } else {
       timeout = setTimeout(
         () => {

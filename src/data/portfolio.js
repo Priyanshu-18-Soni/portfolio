@@ -4,79 +4,74 @@
 
 export const personal = {
   name: "Priyanshu Soni",
-  headline: "Full-Stack (MERN) + AI/ML Developer",
+  headline: "Full-Stack Developer & AI/ML Enthusiast",
   tagline:
-    "I build and deploy real-world products: marketplaces, multi-tenant platforms and AI-powered apps.",
+    "I build and deploy real-world products: a multi-tenant society management platform and machine-learning apps.",
+  // TODO: add resume.pdf to public/
   resumeUrl: "/resume.pdf",
   email: "priyanshu8523@gmail.com",
-  github: "https://github.com/priyanshu",       // ← replace with your actual URL
-  linkedin: "https://linkedin.com/in/priyanshu", // ← replace with your actual URL
-  typingStrings: ["MERN Stack", "AI/ML", "Problem Solver"],
+  github: "https://github.com/Priyanshu-18-Soni",
+  linkedin: "https://www.linkedin.com/in/priyanshu-soni-b88444326",
+  typingStrings: ["MERN Stack", "Flutter & Firebase", "Python & ML"],
 };
 
 export const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
+  { label: "Training & Courses", href: "#experience" },
   { label: "Tech Stack", href: "#tech" },
+  { label: "Leadership", href: "#leadership" },
   { label: "Contact", href: "#contact" },
 ];
 
 // ── Projects ────────────────────────────────────────────────
 export const projects = [
   {
-    id: "eventhub",
-    title: "EventHub",
-    shortDesc:
-      "Two-sided event-planner / client marketplace with real-time bookings, reviews and dashboards.",
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
-    liveUrl: "https://eventhub.example.com",   // ← replace
-    githubUrl: "https://github.com/priyanshu/eventhub", // ← replace
-    isLive: true,
-    featured: true,  // large card in bento grid
-    caseStudy: {
-      problem:
-        "Event planning involves fragmented communication between planners and clients, leading to missed deadlines and poor coordination.",
-      solution:
-        "Built a two-sided marketplace where planners list services and clients can browse, compare, book and pay — all in one platform with real-time chat and notifications.",
-      architecture:
-        "MERN stack with Socket.io for real-time updates. REST API with role-based auth (JWT). Cloudinary for media uploads. MongoDB aggregation pipelines for analytics dashboards.",
-      challenges:
-        "Handling concurrent booking conflicts with optimistic locking; scaling WebSocket connections across multiple server instances using Redis adapter.",
-      techStack: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "JWT", "Cloudinary"],
-    },
-  },
-  {
     id: "societypro",
     title: "SocietyPro",
     shortDesc:
-      "Multi-tenant housing-society management platform handling maintenance, complaints, billing and announcements.",
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Razorpay"],
-    liveUrl: "https://societypro.example.com",   // ← replace
-    githubUrl: "https://github.com/priyanshu/societypro", // ← replace
+      "Multi-tenant housing society management platform with role-based dashboards, resident management and online maintenance payments.",
+    techStack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Razorpay"],
+    liveUrl: "https://society-pro-mern.vercel.app/",
+    githubUrl: "https://github.com/Priyanshu-18-Soni/SocietyPro_MERN",
     isLive: true,
     featured: true,
+    colSpan: "md:col-span-7",
     caseStudy: {
       problem:
-        "Housing societies in India still rely on WhatsApp groups and spreadsheets for maintenance tracking, billing, and complaint management.",
+        "Housing societies often manage maintenance, residents and payments through WhatsApp groups and spreadsheets, which makes tracking and accountability hard.",
       solution:
-        "Created a multi-tenant SaaS platform where each society gets an isolated workspace for residents, committee members and admins with role-based dashboards.",
+        "A multi-tenant platform where each society gets its own isolated workspace, with separate dashboards for super admins, society admins and residents, plus online payments.",
       architecture:
-        "MERN stack with tenant isolation via MongoDB database-per-tenant strategy. Razorpay integration for online maintenance payments. Nodemailer for email notifications.",
+        "MERN stack. JWT authentication with role-based access control (SuperAdmin, SocietyAdmin, Resident), tenant-isolation middleware so each society only sees its own data, and Razorpay order creation with payment signature verification.",
       challenges:
-        "Designing a scalable multi-tenant data model; implementing Razorpay webhooks for reliable payment reconciliation; building a notification system that works across email, in-app and push.",
-      techStack: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "Nodemailer"],
+        "Designing tenant isolation and role-based access correctly, and verifying payments securely on the server side.",
+      myRole:
+        "Group project. I built the backend (auth, RBAC, tenant isolation, payments).",
+      techStack: [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "JWT",
+        "Razorpay",
+        "Vercel",
+      ],
     },
   },
   {
-    id: "placeholder",
-    title: "Next project coming soon",
-    shortDesc: "Something exciting is in the works. Stay tuned.",
-    techStack: [],
-    liveUrl: null,
-    githubUrl: null,
-    isLive: false,
+    // TODO: add dataset, model, accuracy and a case study later
+    id: "admission-predictor",
+    title: "Master's Admission Predictor",
+    shortDesc:
+      "Machine-learning app that predicts the chances of admission to a master's degree program.",
+    techStack: ["Python", "Machine Learning", "Streamlit"],
+    liveUrl: "https://admission-predictor-fzdhmrw9g5spzeluyayyxo.streamlit.app/",
+    githubUrl: "https://github.com/Priyanshu-18-Soni/admission-predictor",
+    isLive: true,
     featured: false,
+    colSpan: "md:col-span-5",
     caseStudy: null,
   },
 ];
@@ -84,7 +79,7 @@ export const projects = [
 // ── About & Education ───────────────────────────────────────
 export const about = {
   intro:
-    "I'm Priyanshu — a developer who cares about shipping products that solve real problems. I work across the full stack with the MERN ecosystem and explore AI/ML to add intelligence where it matters.",
+    "I'm Priyanshu, a BSc IT student who builds full-stack products and ML apps. I enjoy taking an idea from database design to a deployed product.",
   education: {
     degree: "BSc Information Technology",
     institution: "Thakur Shyam Narayan Degree College (TSDC)",
@@ -93,51 +88,49 @@ export const about = {
   languages: ["English", "Hindi", "Marathi"],
 };
 
-// ── Experience ──────────────────────────────────────────────
+// ── Training & Courses ──────────────────────────────────────
 export const experience = [
   {
-    role: "AI / Web Development Intern",
-    company: "Company Name",          // ← replace
-    period: "Month Year – Month Year", // ← replace
+    role: "AI Web Development Course",
+    company: "Edupro",
+    period: "", // TODO: add dates
     bullets: [
-      "Developed and deployed AI-powered features integrated into a full-stack web application.",
-      "Collaborated with the team on REST API design and frontend component architecture.",
-      "Improved model inference latency by optimising data preprocessing pipelines.",
+      "Hands-on training in AI-powered web development.",
+      // TODO: add topics learned
     ],
   },
   {
-    role: "AIML Intern",
-    company: "Company Name",          // ← replace
-    period: "Month Year – Month Year", // ← replace
+    role: "AI/ML Course",
+    company: "Naviotech",
+    period: "", // TODO: add dates
     bullets: [
-      "Trained and evaluated machine-learning models for classification and regression tasks.",
-      "Built data pipelines using Python, Pandas and Scikit-learn.",
-      "Documented experiment results and presented findings to the mentorship team.",
+      "Hands-on training in AI and machine learning.",
+      // TODO: add topics learned
     ],
   },
 ];
 
 // ── Tech Stack (no percentages) ─────────────────────────────
 export const techStack = {
-  Frontend: ["React", "Next.js", "Tailwind CSS", "HTML5", "CSS3", "JavaScript"],
-  Backend: ["Node.js", "Express.js", "REST APIs", "Socket.io"],
-  Database: ["MongoDB", "Mongoose", "Firebase"],
-  "AI / ML": ["Python", "Scikit-learn", "Pandas", "NumPy", "TensorFlow"],
-  Tools: ["Git", "GitHub", "VS Code", "Postman", "Docker", "Figma"],
+  "Frontend & Mobile": ["React", "Flutter", "Tailwind CSS", "HTML5", "CSS3", "JavaScript"],
+  Backend: ["Node.js", "Express.js", "REST APIs", "JWT Auth"],
+  "Database & Cloud": ["MongoDB", "Mongoose", "Firebase"],
+  "AI / ML": ["Python", "Pandas", "NumPy", "Streamlit"],
+  Tools: ["Git", "GitHub", "Vercel", "Razorpay API"],
 };
 
 // ── Leadership ──────────────────────────────────────────────
 export const leadership = {
   title: "Head, CSI Committee Public Relations Team",
   description:
-    "Led a team responsible for outreach, event promotion and cross-college communication for the Computer Society of India student chapter. Coordinated social-media campaigns, designed promotional material and managed sponsor relations for flagship events.",
+    "Leading a 5-member PR team at TSDC, responsible for outreach and promotion for the committee's upcoming flagship events, Envision and HackVision.",
 };
 
 // ── SEO / Metadata ──────────────────────────────────────────
 export const siteMetadata = {
-  title: "Priyanshu Soni — Full-Stack & AI/ML Developer",
+  title: "Priyanshu Soni — Full-Stack Developer & AI/ML Enthusiast",
   description:
-    "Portfolio of Priyanshu Soni — MERN stack and AI/ML developer building marketplaces, multi-tenant platforms and intelligent applications.",
-  ogImage: "/og-image.png", // ← add an OG image to public/
-  url: "https://priyanshusoni.dev", // ← replace with your domain
+    "Portfolio of Priyanshu Soni — Full-Stack Developer & AI/ML Enthusiast building a multi-tenant society management platform and machine-learning apps.",
+  ogImage: "/og-image.png", // TODO: add an OG image to public/
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 };
