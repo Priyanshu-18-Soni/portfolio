@@ -1,16 +1,5 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
 import { siteMetadata } from "@/src/data/portfolio";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
 
 export const metadata = {
   metadataBase: new URL(siteMetadata.url),
@@ -32,19 +21,9 @@ export const metadata = {
   },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');var next=(t==='light'||t==='dark')?t:'dark';document.documentElement.setAttribute('data-theme',next);}catch(e){}})();`;
-
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
