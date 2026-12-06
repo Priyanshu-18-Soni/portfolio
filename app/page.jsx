@@ -42,7 +42,7 @@ function SocietyProCaseStudy() {
 
 export default function Home() {
   return <>
-    <header className="topbar"><a className="wordmark" href="#top">Priyanshu Soni<span> / portfolio</span></a><nav><a href="#work">Work</a><a href="#about">Background</a><a href="#contact">Contact</a></nav><a className="resume-link" href="/resume.pdf" target="_blank">Resume ↗</a></header>
+    <header className="topbar"><a className="wordmark" href="#top">Priyanshu Soni<span> / portfolio</span></a><nav><a href="#work">Work</a><a href="#about">Background</a><a href="#contact">Contact</a></nav></header>
     <main id="top">
       <section className="hero"><div className="hero-copy"><p className="eyebrow">Mumbai, India · BSc Information Technology</p><h1>I build software for the systems people rely on.</h1><p className="hero-lead">I’m Priyanshu, a student developer focused on backend engineering and practical machine-learning projects. Recently, I led the backend for a housing-society platform.</p><div className="hero-actions"><a className="button button-dark" href="#work">Explore SocietyPro ↓</a><a className="text-link" href={`mailto:${personal.email}`}>Get in touch ↗</a></div><div className="hero-note"><span className="note-rule"/>Currently studying at Thakur Shyam Narayan Degree College, graduating 2027.</div></div><AdmissionPreview /></section>
       <div className="ticker"><span>Building thoughtful products</span><span>Backend systems</span><span>Machine learning</span><span>Mumbai, India</span></div>
