@@ -1,30 +1,23 @@
+import { Bricolage_Grotesque, Newsreader } from "next/font/google";
 import { siteMetadata } from "@/src/data/portfolio";
 import "./globals.css";
 
+const ui = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-ui" });
+const prose = Newsreader({ subsets: ["latin"], variable: "--font-prose" });
+const { url, title, description } = siteMetadata;
+
 export const metadata = {
-  metadataBase: new URL(siteMetadata.url),
-  title: siteMetadata.title,
-  description: siteMetadata.description,
-  openGraph: {
-    title: siteMetadata.title,
-    description: siteMetadata.description,
-    url: siteMetadata.url,
-    siteName: siteMetadata.title,
-    images: [{ url: siteMetadata.ogImage, width: 1200, height: 630 }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteMetadata.title,
-    description: siteMetadata.description,
-    images: [siteMetadata.ogImage],
-  },
+  metadataBase: url ? new URL(url) : undefined,
+  title,
+  description,
+  openGraph: { title, description, url, type: "website" },
+  twitter: { title, description, card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${ui.variable} ${prose.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
